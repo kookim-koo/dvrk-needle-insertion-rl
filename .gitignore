@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv-hand/
+.worktrees/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Training outputs (large, keep outside git)
+runs/
+checkpoints/
+outputs/
+logs/
+wandb/
+*.pt
+*.pth
+*.ckpt
+
+# Exported policies: only files under models/release/ are committed
+*.onnx
+!models/release/*.onnx
+
+# ROS 2 build products
+build/
+install/
+log/
+
+# Recordings and media
+rosbags/
+*.mcap
+*.db3
+*.mp4
+*.mov
+*.avi
+
+# Secrets
+.env
+*.pem
+*.token
+secrets/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+*.swp

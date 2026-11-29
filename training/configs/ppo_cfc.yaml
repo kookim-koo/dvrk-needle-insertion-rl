@@ -1,0 +1,39 @@
+algorithm: ppo # (tune)
+encoder: cfc # (tune)
+scenario: scenarios/liver_biopsy.yaml # (tune)
+retract: true
+imaging: optimistic
+num_envs: 32 # (tune)
+steps: 2000000 # (tune)
+torch_threads: 1 # (tune)
+head_width: 64 # (tune)
+log_std: -1.0 # (tune)
+gaussian:
+  clip_log_std: true # (tune)
+  min_log_std: -5.0 # (tune)
+  max_log_std: 1.0 # (tune)
+memory_size: 64 # (tune)
+evaluation:
+  episodes: 100 # (tune)
+  num_envs: 32 # (tune)
+  condition: train # (tune)
+trainer:
+  headless: true # (tune)
+  disable_progressbar: true # (tune)
+  close_environment_at_exit: false # (tune)
+agent:
+  discount_factor: 0.99 # (tune)
+  learning_rate: 0.0003 # (tune)
+  experiment:
+    write_interval: 100 # (tune)
+    checkpoint_interval: 1000 # (tune)
+  rollouts: 64 # (tune)
+  learning_epochs: 4 # (tune)
+  mini_batches: 4 # (tune)
+  gae_lambda: 0.95 # (tune)
+  grad_norm_clip: 0.5 # (tune)
+  ratio_clip: 0.2 # (tune)
+  value_clip: 0.2 # (tune)
+  entropy_loss_scale: 0.001 # (tune)
+  value_loss_scale: 1.0 # (tune)
+  time_limit_bootstrap: false # (tune)

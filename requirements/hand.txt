@@ -1,0 +1,4 @@
+# Webcam hand tracker (hand_tracker/live.py) only. Keep it in its own virtual environment
+# (.venv-hand): MediaPipe 0.10.21 needs an older NumPy and protobuf than the training stack.
+mediapipe==0.10.21
+opencv-contrib-python==4.11.0.86

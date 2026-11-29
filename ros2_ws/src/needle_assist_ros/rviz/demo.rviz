@@ -1,0 +1,28 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Tissue scene
+      Topic:
+        Value: /tissue/markers
+    - Class: rviz_default_plugins/RobotModel
+      Enabled: true
+      Name: PSM1
+      Description Source: Topic
+      Description Topic:
+        Value: /PSM1/robot_description
+        Durability Policy: Transient Local
+  Enabled: true
+  Global Options:
+    Fixed Frame: rcm
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 0.48
+      Focal Point: {X: 0, Y: 0, Z: 0.11}
+      Pitch: -0.75
+      Yaw: 0.8

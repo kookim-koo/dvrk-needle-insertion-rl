@@ -1,0 +1,17 @@
+# Training virtual environment (Python 3.11). Install PyTorch from the CUDA or CPU index
+# chosen by scripts/setup_ubuntu.sh. Other versions are pinned to the Mac environment that
+# passed the tests on 2026-11-22. The webcam hand tracker uses requirements/hand.txt in a
+# separate environment (MediaPipe 0.10.21 needs an older NumPy and protobuf).
+torch>=2.4
+numpy==2.4.6
+scipy==1.17.1
+pyyaml==6.0.4
+pandas==3.1.1
+matplotlib==3.11.2
+gymnasium==1.4.0
+skrl==2.1.1
+onnx==1.23.2
+onnxruntime==1.31.1
+tensorboard==2.21.0
+pytest==9.2.0
+ruff==0.17.6

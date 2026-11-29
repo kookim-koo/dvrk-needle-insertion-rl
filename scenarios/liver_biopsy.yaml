@@ -1,0 +1,17 @@
+name: liver_biopsy
+tissue_size_m: [0.060, 0.060, 0.040]
+# End of exhale; verify reachability on dVRK.
+surface_center_rcm: [0.0, 0.0, 0.110]
+lesions:
+  - id: 1
+    center_tissue: [-0.010, 0.008, 0.015]
+    diameter_m: 0.008
+  - id: 2
+    center_tissue: [0.008, -0.006, 0.025]
+    diameter_m: 0.006
+  - id: 3
+    center_tissue: [0.022, 0.015, 0.030]
+    diameter_m: 0.006
+  - id: 4
+    center_tissue: [-0.004, -0.018, 0.035]
+    diameter_m: 0.005

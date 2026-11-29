@@ -1,0 +1,38 @@
+algorithm: sac # (tune)
+encoder: gru # (tune)
+scenario: scenarios/liver_biopsy.yaml # (tune)
+retract: true
+imaging: optimistic
+num_envs: 32 # (tune)
+steps: 2000000 # (tune)
+torch_threads: 1 # (tune)
+head_width: 64 # (tune)
+log_std: -1.0 # (tune)
+gaussian:
+  clip_log_std: true # (tune)
+  min_log_std: -5.0 # (tune)
+  max_log_std: 1.0 # (tune)
+memory_size: 4096 # (tune)
+evaluation:
+  episodes: 100 # (tune)
+  num_envs: 32 # (tune)
+  condition: train # (tune)
+trainer:
+  headless: true # (tune)
+  disable_progressbar: true # (tune)
+  close_environment_at_exit: false # (tune)
+agent:
+  reward_scale: 0.01 # (tune)
+  discount_factor: 0.99 # (tune)
+  learning_rate: 0.0003 # (tune)
+  experiment:
+    write_interval: 100 # (tune)
+    checkpoint_interval: 1000 # (tune)
+  gradient_steps: 8 # (tune)
+  batch_size: 64 # (tune)
+  polyak: 0.005 # (tune)
+  random_timesteps: 64 # (tune)
+  learning_starts: 64 # (tune)
+  target_entropy: -3 # (tune)
+  learn_entropy: true # (tune)
+  initial_entropy_value: 0.05 # (tune)

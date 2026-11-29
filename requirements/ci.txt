@@ -1,0 +1,12 @@
+# Minimal set for GitHub Actions (CPU only, no webcam, no ROS).
+numpy>=1.24
+scipy>=1.10
+pyyaml>=6.0
+pandas>=2.0
+matplotlib>=3.8
+gymnasium>=1.0
+onnx>=1.16
+onnxruntime>=1.18
+pytest>=8.0
+ruff>=0.6
+skrl==2.1.1
