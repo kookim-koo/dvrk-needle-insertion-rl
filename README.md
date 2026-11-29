@@ -45,29 +45,36 @@ to ONNX for a ROS 2 / RViz demo driven by webcam hand tracking.
 
 ## Results
 
-Isaac Lab, full PSM model, seeds 0 to 2, 100 episodes per seed. *Strict success* requires the
-needle tip to stay inside the lesion (radius 2.5 to 4 mm) for every step of the 2 s hold.
-*Damage* is the accumulated lateral displacement of the needle inside tissue.
+Isaac Lab, full PSM model, seeds 0 to 2, 100 episodes per seed.
+- *Success*: the mean distance from the needle tip to the lesion center during the 2 s hold
+  is within the lesion radius (2.5 to 4 mm).
+- *Strict success*: the tip stays inside the lesion at every step of the hold; a momentary
+  excursion counts as a failure.
+- *Damage*: the accumulated lateral displacement of the needle inside tissue.
 
-| Imaging | Controller | Strict success | Mean target error | Mean damage |
-|---|---|---|---|---|
-| em (low latency) | PID-Kalman | 95% | 0.80 mm | 93 mm |
-| em | PPO + TCN | 90% | 1.09 mm | 88 mm |
-| em | PPO + MLP | 56% | 2.01 mm | 78 mm |
-| us_fast (delayed) | PID-Kalman | 26% | 2.06 mm | 250 mm |
-| us_fast | PPO + TCN | 34% | 2.17 mm | **141 mm** |
-| us_fast | PPO + MLP | 24% | 2.43 mm | 130 mm |
+| Imaging | Controller | Success | Strict success | Mean target error | Mean damage |
+|---|---|---|---|---|---|
+| em (low latency) | PID-Kalman | 100% | 95% | 0.80 mm | 93 mm |
+| em | PPO + TCN | 100% | 90% | 1.09 mm | 88 mm |
+| em | PPO + MLP | 92% | 56% | 2.01 mm | 78 mm |
+| us_fast (delayed) | PID-Kalman | 92% | 26% | 2.06 mm | 250 mm |
+| us_fast | PPO + TCN | 86% | 34% | 2.17 mm | **141 mm** |
+| us_fast | PPO + MLP | 80% | 24% | 2.43 mm | 130 mm |
+| us_standard (slower) | PID-Kalman | 58% | 3% | 3.06 mm | 343 mm |
+| us_standard | PPO + TCN | 61% | 15% | 3.00 mm | **148 mm** |
 
 With randomized start poses (light environment, same resets for every controller), the TCN
-policy keeps 94% strict success under `em`. Under `us_fast` its mean error is close to
-PID-Kalman's (2.30 vs 2.06 mm) with about 45% less damage (115 vs 208 mm).
+policy reaches 100% success under `em`. Under `us_fast` it reaches 86% success against
+PID-Kalman's 90%, with about 45% less damage (115 vs 208 mm).
 
 Takeaways:
 - With low-latency imaging a classical PID with a Kalman filter is hard to beat.
-- With delayed imaging, a temporal encoder (TCN) cuts tissue damage substantially at similar
-  accuracy; a memoryless MLP does not.
+- With delayed imaging, a temporal encoder (TCN) cuts tissue damage by about 45 to 55% at
+  similar accuracy; a memoryless MLP is less accurate.
+- Most strict-success failures are brief excursions out of the lesion during the hold, not
+  missed lesions.
 - Adding an explicit Kalman filter in front of the TCN did not help.
-- Slow 3D ultrasound is out of reach for every controller tested (0% strict success).
+- Slow 3D ultrasound is out of reach for every controller tested (at most 13% success).
 
 ## Repository layout
 
