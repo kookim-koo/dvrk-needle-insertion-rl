@@ -20,10 +20,10 @@ to ONNX for a ROS 2 / RViz demo driven by webcam hand tracking.
 </p>
 
 <p align="center">
-  <img src="docs/media/grid_random_start.gif" width="600"
-       alt="16 parallel Isaac Lab environments with randomized start poses"><br>
-  <em>16 of the parallel Isaac Lab environments, each starting from a different tool pose
-  near the entry point.</em>
+  <img src="docs/media/grid_liver_random_start.gif" width="600"
+       alt="16 parallel Isaac Lab environments with a real-size liver and randomized start poses"><br>
+  <em>16 of the parallel Isaac Lab environments with a real-size liver, each starting from a
+  different tool pose near the entry point.</em>
 </p>
 
 ## Highlights
